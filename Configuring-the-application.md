@@ -50,3 +50,9 @@ Indexers search for game torrents across configured sites.
    - **Categories**: Select game categories (usually 4000 for PC Games)
 3. Click "Test Connection" to verify
 4. Save
+
+### Configure app behavior in Settings → General:
+
+- **Auto-search**: Automatically search for wanted games
+- **Notifications**: Enable desktop notifications for downloads
+- **Theme**: Switch between light and dark mode
