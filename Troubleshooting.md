@@ -1,29 +1,29 @@
 ### Common Issues
 
-**No games showing up**
-- **Cause**: Missing IGDB credentials or invalid API keys
+**Search is disabled**
+- **Cause**: Missing IGDB credentials.
 - **Solution**: 
-  1. Verify IGDB_CLIENT_ID and IGDB_CLIENT_SECRET in `.env`
-  2. Check logs for IGDB API errors: `docker-compose logs -f app`
-  3. Regenerate credentials at Twitch Developer Console if needed
+  1. Check for a red "Configuration Required" banner at the top of the dashboard.
+  2. If you see a "Setup Required" screen on the Discover or Calendar pages, click "Go to Settings".
+  3. Ensure valid Client ID and Secret are entered in **Settings → IGDB API**.
 
 **Download status not updating**
 - **Cause**: Cron jobs not running or hash mismatch
 - **Solution**:
   1. Check logs for "Checking download status" messages
   2. Verify torrent client connection in Settings
-  3. Ensure torrent hash matches (should be automatic)
 
 **Can't connect to database**
 - **Cause**: PostgreSQL not running or wrong credentials
 - **Solution**:
   1. Check if database container is running: `docker-compose ps`
-  2. Verify DATABASE_URL in `.env` matches your setup
+  2. Verify you are using the default credentials (`postgres`/`questarr`) or that your `.env` matches the container settings.
   3. Check database logs: `docker-compose logs -f db`
+  4. Verify the port is not already used
 
 **Port already in use**
 - **Cause**: Another service using port 5000
-- **Solution**: Change PORT in `.env` to an available port (e.g., 5001)
+- **Solution**: Change PORT in your docker launch command, docker compose or `.env` to an available port (e.g., 5001)
 
 **Docker build fails**
 - **Cause**: Out of disk space or corrupted cache
@@ -36,12 +36,6 @@
 **Check health status:**
 ```bash
 curl http://localhost:5000/api/health
-```
-
-**Enable debug logging:**
-Add to `.env`:
-```env
-LOG_LEVEL=debug
 ```
 
 ### Getting Help
