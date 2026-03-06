@@ -13,14 +13,6 @@
   1. Check logs for "Checking download status" messages
   2. Verify torrent client connection in Settings
 
-**Can't connect to database**
-- **Cause**: PostgreSQL not running or wrong credentials
-- **Solution**:
-  1. Check if database container is running: `docker-compose ps`
-  2. Verify you are using the default credentials (`postgres`/`questarr`) or that your `.env` matches the container settings.
-  3. Check database logs: `docker-compose logs -f db`
-  4. Verify the port is not already used
-
 **Port already in use**
 - **Cause**: Another service using port 5000
 - **Solution**: Change PORT in your docker launch command, docker compose or `.env` to an available port (e.g., 5001)
