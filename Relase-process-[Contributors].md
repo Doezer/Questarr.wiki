@@ -1,3 +1,7 @@
+# Release process
+
+This is intended as a reminder for maintainers & contributors.
+
 1. Create new release branch (e.g release/1.3.0)
 2. Commit & push to this release for new features & etc
 3. If new commits are done on main or previous release (hotfixes, deps), rebase the release branch regularly.

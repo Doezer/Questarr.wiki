@@ -16,8 +16,8 @@ For advanced configurations, the following variables can be passed to the contai
 | `LOG_LEVEL` | Logger level used by server logger. | `debug` | No |
 | `NODE_ENV` | Runtime environment mode. | `production` (code and Dockerfile) | No |
 | `PGID` | Container process group id mapping for file permissions. | `1000` (Dockerfile + compose) | No |
-| `PORT` | HTTP server port / published container port mapping source. | `5000` (code and Dockerfile; compose maps `${PORT:-5000}:5000`) | No |
 | `PUID` | Container process user id mapping for file permissions. | `1000` (Dockerfile + compose) | No |
+| `PORT` | HTTP server port / published container port mapping source. | `5000` (code and Dockerfile; compose maps `${PORT:-5000}:5000`) | No |
 | `SQLITE_DB_PATH` | SQLite file path used by app and migration scripts. | Code fallback: sqlite.db; Docker/Docker Compose: `/app/data/sqlite.db` | No |
 | `SSL_PORT` | HTTPS port override consumed by SSL config loader and compose port mapping. | `9898` (config loader / compose) | No |
 | `XREL_API_BASE` | Optional xREL API base URL override (validated against allowlist). | `https://xrel-api.nfos.to` (fallback in code) | No |
