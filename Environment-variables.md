@@ -1,19 +1,31 @@
 ## Environment Variables
 
-For advanced configurations, the following variables can be passed to the container:
+For advanced configurations, the following variables can be passed to the container using a .env file:
 
-| Variable | Description | Default |
-|----------|-------------|---------|
-| `POSTGRES_HOST` | Database host address | `localhost` |
-| `POSTGRES_USER` | Database user | `postgres` |
-| `POSTGRES_PASSWORD` | Database password | `questarr` (Docker) / `password` (fallback) |
-| `POSTGRES_DB` | Database name | `questarr` |
-| `POSTGRES_PORT` | Database port | `5432` |
-| `DATABASE_URL` | Full PostgreSQL connection string (Overrides individual DB vars) | (Constructed from vars) |
-| `IGDB_CLIENT_ID` | IGDB API client ID | (Set in UI) |
-| `IGDB_CLIENT_SECRET` | IGDB API client secret | (Set in UI) |
-| `PORT` | Application port | `5000` |
-| `HOST` | Bind address | `0.0.0.0` |
-| `NODE_ENV` | Application environment (`development`, `production`, `test`) | `production` |
-| `ALLOWED_ORIGINS` | CORS allowed origins (comma-separated) | `http://localhost:5000` |
-| `JWT_SECRET` | Secret key for login sessions | (Auto-generated in DB) |
+### Main
+
+| Variable | Description | Default | Mandatory |
+|---|---|---|---|
+| `ALLOWED_ORIGINS` | Comma-separated CORS allowlist used by server CORS config. | `http://localhost:<PORT>` (computed in code if unset) | No |
+| `APP_URL` | Public app URL used for URL-aware security behavior (for example HSTS handling). | None | No |
+| `CI` | CI flag used by Playwright config (`forbidOnly`, retries, workers). | Unset/false | No |
+| `CODECOV_TOKEN` | Enables and authenticates Vite Codecov plugin upload. | None | No |
+| `DATABASE_URL` | PostgreSQL connection string used by migration script (`pg-to-sqlite`). | None in app code; set in docker-compose.migrate.yml to `postgresql://postgres:password@db:5432/questarr` | Conditional (Yes for Postgres migration flow, No otherwise) |
+| `DISABLE_HSTS` | Disables HSTS behavior when set to `"true"`. | Unset (`false` behavior) | No |
+| `HOST` | Bind host for HTTP server. | `0.0.0.0` (code default) | No |
+| `IGDB_CLIENT_ID` | IGDB API client ID for game metadata/discovery. | None | Conditional (needed for IGDB features) |
+| `IGDB_CLIENT_SECRET` | IGDB API client secret for game metadata/discovery. | None | Conditional (needed for IGDB features) |
+| `JWT_SECRET` | JWT signing secret for auth tokens. | `questarr-default-secret-change-me` (code default) | No (but strongly recommended in production) |
+| `LOG_LEVEL` | Logger level used by server logger. | `debug` | No |
+| `NODE_ENV` | Runtime environment mode. | `production` (code and Dockerfile) | No |
+| `PGID` | Container process group id mapping for file permissions. | `1000` (Dockerfile + compose) | No |
+| `PORT` | HTTP server port / published container port mapping source. | `5000` (code and Dockerfile; compose maps `${PORT:-5000}:5000`) | No |
+| `POSTGRES_DB` | PostgreSQL database name (migration compose only). | `questarr` (docker-compose.migrate.yml) | Conditional (Yes for migration Postgres service) |
+| `POSTGRES_PASSWORD` | PostgreSQL password (migration compose only). | `password` (docker-compose.migrate.yml) | Conditional (Yes for migration Postgres service) |
+| `POSTGRES_USER` | PostgreSQL username (migration compose only). | `postgres` (docker-compose.migrate.yml) | Conditional (Yes for migration Postgres service) |
+| `PUID` | Container process user id mapping for file permissions. | `1000` (Dockerfile + compose) | No |
+| `SQLITE_DB_PATH` | SQLite file path used by app and migration scripts. | Code fallback: sqlite.db; Docker/Docker Compose: `/app/data/sqlite.db` | No |
+| `SSL_PORT` | HTTPS port override consumed by SSL config loader and compose port mapping. | `9898` (config loader / compose) | No |
+| `XREL_API_BASE` | Optional xREL API base URL override (validated against allowlist). | `https://xrel-api.nfos.to` (fallback in code) | No |
+
+### Others
