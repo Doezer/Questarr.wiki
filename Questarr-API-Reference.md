@@ -1,6 +1,4 @@
-# Questarr API Reference
-
-**Base URL (local dev):** `http://localhost:5000`  
+**Base URL (local dev):** `http://<your_ip_or_domain>:<your_port>`  
 **Content-Type:** `application/json` for all request bodies unless noted otherwise.
 **Corresponding Questarr Version:**: v1.3.0
 
