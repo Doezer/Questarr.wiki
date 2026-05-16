@@ -69,11 +69,11 @@ Like downloaders, indexers can also be sorted by priority.
 
 ## App Behavior (Settings → General)
 
-| Setting | Description |
-|---|---|
-| **Auto-search** | Automatically trigger indexer searches for wanted/unreleased games on a schedule. Can be disabled globally or per-game. |
-| **Preferred Platform** | When multiple releases are found, prefer this platform (e.g. Steam, GOG). |
-| **Preferred Release Groups** | Comma-separated list of release groups to rank higher in search results. |
+| Setting                      | Description                                                                                                             |
+| ---------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| **Auto-search**              | Automatically trigger indexer searches for wanted/unreleased games on a schedule. Can be disabled globally or per-game. |
+| **Preferred Platform**       | When multiple releases are found, prefer this platform (e.g. Steam, GOG).                                               |
+| **Preferred Release Groups** | Comma-separated list of release groups to rank higher in search results.                                                |
 
 ---
 

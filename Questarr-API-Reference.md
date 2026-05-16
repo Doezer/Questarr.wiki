@@ -34,10 +34,10 @@ All error responses share this shape:
 
 ## Rate Limits
 
-| Limiter                    | Window | Max Requests                  | Applied To        |
-| -------------------------- | ------ | ----------------------------- | ----------------- |
-| `authRateLimiter`          | 15 min | 20                            | Login endpoint    |
-| `sensitiveEndpointLimiter` | 1 min  | 30                            | Write operations  |
+| Limiter                    | Window | Max Requests | Applied To       |
+| -------------------------- | ------ | ------------ | ---------------- |
+| `authRateLimiter`          | 15 min | 20           | Login endpoint   |
+| `sensitiveEndpointLimiter` | 1 min  | 30           | Write operations |
 
 ---
 
