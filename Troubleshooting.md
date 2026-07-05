@@ -21,22 +21,22 @@
 
 - **Cause**: Invalid Steam ID or private profile.
 - **Solution**:
-  1. Go to **Settings → General** and verify your Steam ID64 is correct.
+  1. Go to **Settings → Services** and verify your Steam ID64 is correct.
   2. Ensure your Steam profile and wishlist are set to **Public** in Steam privacy settings.
   3. Check logs for errors from the Steam sync job.
 
 **NexusMods trending mods not showing**
 
 - **Cause**: NexusMods API key not configured.
-- **Solution**: Go to **Settings → Integrations** and enter your NexusMods API key. You can generate one from your [NexusMods account settings](https://www.nexusmods.com/users/myaccount?tab=api).
+- **Solution**: Go to **Settings → Services** and enter your NexusMods API key. You can generate one from your [NexusMods account settings](https://www.nexusmods.com/users/myaccount?tab=api).
 
 **Schema mismatch / errors after upgrading from v1.2.2**
 
 - **Cause**: Database schema did not migrate cleanly.
 - **Solution**: Questarr 1.3.0 includes an automatic Migration Repair that runs on startup. Check the logs for "Migration repair" messages. If errors persist, stop the container and run:
   ```bash
-  docker-compose down
-  docker-compose up
+  docker compose down
+  docker compose up
   ```
   and check the startup logs for migration output.
 
@@ -51,7 +51,7 @@
 - **Solution**:
   ```bash
   docker system prune -a
-  docker-compose build --no-cache
+  docker compose build --no-cache
   ```
 
 **SSL not working / HSTS redirect loop**

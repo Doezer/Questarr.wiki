@@ -1,8 +1,16 @@
-Welcome to the Questarr wiki!
+Welcome to the Questarr wiki.
 
-## Pages
+## Canonical docs
 
-- [Configuration](Configuration) — Initial setup, IGDB, download clients, indexers, Steam sync, NexusMods, SSL, and app behavior settings.
-- [Environment Variables](Environment-variables) — All supported environment variables with defaults and descriptions.
-- [Troubleshooting](Troubleshooting) — Common issues and solutions.
-- [Release Process \[Contributors\]](Release-process-[Contributors]) — How to cut a release (maintainers only).
+Primary project documentation is now centralized in:
+
+- [docs/GITHUB_DOCUMENTATION.md](https://github.com/Doezer/Questarr/blob/main/docs/GITHUB_DOCUMENTATION.md)
+
+Use this page as the entry point for API, architecture, changelog, migration, and security documentation.
+
+## Wiki shortcuts
+
+- [Configuration](Configuration)
+- [Environment Variables](Environment-variables)
+- [Troubleshooting](Troubleshooting)
+- [Release Process \[Contributors\]](Release-process-[Contributors])
