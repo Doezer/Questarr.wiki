@@ -109,3 +109,13 @@ If TLS is handled by a reverse proxy upstream (e.g. traefik), leave SSL unconfig
 ## Blacklisting Releases
 
 To prevent a specific release from being auto-downloaded or appearing in search results, open the download dialog for that release and click **Blacklist**. Blacklisted entries can be reviewed in **Settings → Blacklist**.
+
+---
+
+## Apprise notification modes
+
+1. **API mode**: enter your Apprise server URL plus either a config key or notification URLs, then save.
+2. **CLI mode**: select CLI, paste one or more notification URLs, and save. Questarr's default Docker image already includes Python and Apprise.
+3. **Test**: click **Send Test Notification**; success means the selected transport worked, while failure shows the API/CLI error.
+
+Use https://appriseit.com/url-builder to generate notification URLs.
